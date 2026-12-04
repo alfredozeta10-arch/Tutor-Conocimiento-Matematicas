@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutor Matemático</title>
+<style>
+:root{font:16px/1.5 system-ui,"Segoe UI",sans-serif;color:#132943;background:#f1f5fa;--navy:#0b3056;--line:#d4dfeb;--soft:#edf5ff;--blue:#174d82}
+*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}h1,h2,h3,p{margin:0}p+p{margin-top:.6rem}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,input:focus-visible{outline:3px solid #438ad0;outline-offset:2px}button{border:1px solid var(--line);border-radius:.65rem;padding:.45rem .72rem;color:var(--navy);background:white}button:hover:not(:disabled){background:var(--soft)}.primary,.primary:hover:not(:disabled){background:var(--navy);color:white}img{object-fit:contain}svg{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+#entry{min-height:100dvh;display:grid;place-items:center;padding:1rem}.login{width:min(100%,29rem);background:white;border:1px solid var(--line);border-radius:1.35rem;box-shadow:0 16px 50px #173a6720;padding:clamp(1.2rem,5vw,2.4rem)}.login img{width:5rem;height:5rem}.login h1{margin:.7rem 0}.login form{display:grid;gap:.6rem;margin-top:1.2rem}.hint,small{font-size:.85rem;color:#465c73}input{width:100%;min-width:0;border:1px solid #9db0c5;border-radius:.65rem;padding:.58rem .75rem;color:inherit;background:white}
+#app{height:100vh;height:100dvh;display:grid;grid-template-columns:16.5rem minmax(0,1fr)}aside{background:#092646;color:#fff;padding:1.25rem;overflow:auto}.brand{display:flex;align-items:center;gap:.65rem;font-size:1.12rem}.brand img{width:2.8rem;height:2.8rem;background:white;border-radius:.55rem;padding:.2rem}aside nav{display:grid;gap:.55rem;margin:1.5rem 0}aside button{border-color:#58728e;background:#12395f;color:white;text-align:left}aside button:hover:not(:disabled){background:#214e79}.topics{padding:.8rem;border:1px solid #58728e;border-radius:.8rem}.topics h2{font-size:.95rem;margin-bottom:.6rem}.topics button{display:block;width:100%;margin-top:.35rem;font-size:.85rem}
+main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}header{display:flex;align-items:center;gap:.8rem;background:white;border-bottom:1px solid var(--line);padding:.8rem clamp(.8rem,3vw,1.7rem)}header h1{font-size:1.18rem;overflow-wrap:anywhere}#menu{display:none}#log{overflow:auto;padding:clamp(.8rem,3vw,1.7rem);scrollbar-gutter:stable}.turn{display:flex;gap:.6rem;align-items:flex-start;margin:0 auto 1rem;max-width:58rem}.student{justify-content:flex-end}.avatar{display:grid;place-items:center;width:2.15rem;height:2.15rem;flex:none;border-radius:50%;background:#dceafd;color:var(--navy);font-size:.72rem;font-weight:800}.bubble{background:white;border:1px solid var(--line);border-radius:.2rem 1rem 1rem 1rem;padding:.8rem 1rem;max-width:calc(100% - 2.75rem);overflow-wrap:anywhere;box-shadow:0 2px 7px #1536570a}.student .bubble{background:var(--navy);color:#fff;border-color:var(--navy);border-radius:1rem .2rem 1rem 1rem;white-space:pre-wrap}.bubble h2{font-size:1.05rem;margin-bottom:.45rem}.source{display:block;margin-top:.6rem}.actions,.options,.tools{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}.actions,.options{margin-top:.7rem}.actions button,.options button,#chips button,.tools button{font-size:.83rem}.actions button{color:var(--blue)}footer{border-top:1px solid var(--line);background:white;padding:.65rem clamp(.8rem,3vw,1.7rem)}#chips{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem .2rem .4rem}#chips button{white-space:nowrap;flex:none}.tools{margin:.25rem 0 .55rem}.tools strong{font-size:.83rem;margin-right:.2rem}#compose{display:flex;gap:.45rem}.route{list-style:none;margin:.7rem 0;padding:0;display:grid;gap:.55rem}.route li{display:flex;gap:.6rem;align-items:flex-start;background:var(--soft);padding:.7rem;border-left:3px solid #477bae;border-radius:.45rem}.route strong,.route span{display:block}.study h3{font-size:.95rem;margin-top:.55rem}.study svg{margin-top:.2rem;color:var(--blue)}.print-only,#paper{display:none}
+@media(max-width:700px){#app{grid-template-columns:1fr}#menu{display:inline-flex}aside{display:none;position:fixed;z-index:2;inset:3.6rem auto 0 0;width:min(17rem,88vw);box-shadow:0 8px 30px #09264660}aside.open{display:block}.bubble{padding:.65rem .75rem}}
+@media print{body{background:#fff;color:#000}#app,main,#log{height:auto;display:block;overflow:visible}#entry,aside,footer,#menu,button,.screen-name,.typing{display:none!important}.print-only{display:inline}header,#log{padding:.3rem 0}.turn{break-inside:avoid;max-width:none}.bubble,.student .bubble{background:#fff;color:#000;border-color:#777;box-shadow:none}.route li,.study h3{break-inside:avoid}body.card-print #app{display:none!important}body.card-print #paper{display:block}}
+</style>
+</head>
+<body>
+<section id="entry" aria-labelledby="title"><div class="login">
+  <img src="logo.png" alt="Logo">
+  <h1 id="title">Tutor Matemático</h1>
+  <p>Ciencia Aplicada al Diseño · Unidad 1</p>
+  <p id="notice"></p>
+  <form id="login" autocomplete="off">
+    <label for="nickname">Nombre de pila o alias</label>
+    <input id="nickname" maxlength="32" required autocomplete="off" aria-describedby="privacy">
+    <p id="privacy" class="hint">Se usa para saludarte mientras la página está abierta. Puedes usar un alias. Evita compartir apellidos, matrícula o datos de contacto.</p>
+    <button id="enter" class="primary" disabled>Ingresar</button>
+  </form>
+</div></section>
+<div id="app" hidden>
+  <aside id="sidebar" aria-label="Menú del tutor">
+    <div class="brand"><img src="logo.png" alt="Logo"><strong>Tutor Matemático</strong></div>
+    <nav aria-label="Conversación"><button id="restart" type="button">Nueva conversación</button><button id="finish" type="button">Finalizar</button></nav>
+    <section class="topics"><h2>¿Qué puedes preguntarme?</h2><div id="topics"></div></section>
+  </aside>
+  <main>
+    <header><button id="menu" type="button" aria-label="Menú del tutor" aria-controls="sidebar" aria-expanded="false"></button><div>
+      <h1 id="greeting" class="screen-name" tabindex="-1"></h1><h1 class="print-only">Tutor Matemático</h1>
+      <p class="hint">Ciencia Aplicada al Diseño · Matemáticas aplicadas al diseño</p>
+    </div></header>
+    <div id="log" role="log" aria-label="Conversación" aria-live="polite" tabindex="0"></div>
+    <footer>
+      <div id="chips" role="group" aria-label="Temas de estudio"></div>
+      <div class="tools" role="group" aria-label="Herramientas"><strong>Herramientas</strong><button id="summary" type="button">Resumen</button><button id="graphic" type="button">Infografía</button><button id="pdf" type="button">Guardar PDF</button></div>
+      <form id="compose" autocomplete="off"><input id="question" aria-label="Tu consulta" placeholder="Escribe tu consulta de álgebra" maxlength="280" required autocomplete="off"><button id="send" class="primary">Enviar</button></form>
+    </footer>
+  </main>
+</div>
+<section id="paper" aria-label="Tarjeta para imprimir"></section>
+<noscript>Activa JavaScript en el navegador para usar el tutor.</noscript>
+<script>
+"use strict";
+const aviso="Este tutor es un apoyo para practicar. En caso de requerir un apoyo adicional, consulta directamente con tu profesor.";
+const limites="Aquí puedes repasar el procedimiento y practicar con ejemplos del curso. Para las tareas evaluadas, te orientaré con preguntas y pistas.";
+const algebra="ALGEBRA(2).pptx, diapositiva";
+const ecuaciones="ECUACIONES(1).pptx, diapositivas";
+// [VERIFICAR] Adaptaciones de los ejemplos faltantes en Ficha 02 y ampliación de ecuaciones desde el material.
+const temas={
+  termino:["Término algebraico","termino|monomio|coeficiente|literal|exponente del termino","Un término es un sumando de una expresión. Identifica el coeficiente con su signo, la variable y su exponente.","¿Qué partes identificas en −3x²?","En una cotización de prototipos, 35x representa el costo variable. Su coeficiente es 35, la variable es x y su exponente es 1. Si x cuenta las piezas, el término crece al fabricar más.",`${algebra}s 27–28`],
+  expresion:["Expresión algebraica","expresion|costos|costo|cotizacion|sustituir|evaluar una expresion","Una expresión combina números y variables mediante operaciones. Para evaluarla, sustituye la variable por el valor correspondiente y realiza las operaciones.","¿Qué cantidad cambia al variar el número de piezas?","Si cada pieza cuesta $35 y el cargo fijo es $80, el costo de x piezas se escribe 35x + 80. Para evaluarlo, sustituye x por la cantidad de piezas, multiplica por 35 y suma 80.",`${algebra} 27; ${ecuaciones} 14–15`],
+  potencia:["Potencia","potencia|potencias|base|exponente|elevar","Cuando el exponente es un entero positivo, indica cuántas veces aparece la base como factor.","En x², ¿qué cantidad se repite como factor?","Si x es el lado en centímetros de una placa cuadrada, su área es x² cm². La misma longitud aparece como factor dos veces, x · x.",`${algebra}s 8 y 28`],
+  signos:["Ley de los signos","ley de los signos|signos|signo|negativo|positivo","En la multiplicación y la división, signos iguales dan un resultado positivo y signos diferentes dan uno negativo.","Antes de multiplicar o dividir, ¿los signos son iguales o diferentes?","Si un equipo de prototipado registra tres gastos de $40, representa cada salida como −40. Entonces 3(−40) = −120. El signo negativo indica que el saldo disminuye.",`${algebra}s 37 y 44`],
+  cero:["Potencia cero","potencia cero|exponente cero|exponente 0|elevado a cero|elevado a 0|base no nula","Una base distinta de cero elevada a cero vale 1. Un factor no nulo dividido por sí mismo vale 1 y, al dividir potencias de igual base, se restan exponentes.","Si las dos potencias son iguales, ¿qué condición debe cumplir el denominador?","Compara dos placas cuadradas iguales, de lado x > 0. Sus áreas son iguales, por lo que x² / x² = 1. Al restar exponentes queda x⁰, de modo que x⁰ = 1.",`${algebra}s 44–45`],
+  producto:["Productos notables","producto notable|productos notables|binomio|cuadrado de un binomio|termino medio|termino cruzado","Un producto notable sigue un patrón que permite abreviar la multiplicación. El cuadrado de una suma reúne los cuadrados de ambos términos y el doble de su producto.","Al multiplicar dos binomios iguales, ¿qué pares de factores producen el término medio?","Una placa de lado x + 4 cm se divide en un cuadrado x por x, dos rectángulos x por 4 y un cuadrado de 4 por 4. En cm², el área es x² + 4x + 4x + 16 = x² + 8x + 16. Los dos rectángulos explican el término medio.",`${algebra}s 39, 58–59`],
+  lineal:["Ecuación lineal","ecuacion lineal|ecuaciones lineales|primer grado|despejar|incognita|ecuacion|ecuaciones","Una ecuación lineal con una incógnita es de primer grado. Aplica operaciones equivalentes en ambos miembros hasta aislar la incógnita con coeficiente 1.","¿Qué operación puedes aplicar en ambos miembros para retirar el cargo fijo?","Si C es el costo total presupuestado para un pedido, plantea 35x + 80 = C. Resta 80 a ambos miembros y divide ambos entre 35. Al interpretar x, recuerda que representa una cantidad de piezas.",`${ecuaciones} 5, 8–9 y 14–15`],
+  // [VERIFICAR] Cotejar la notación de la fórmula general con el elemento gráfico de la diapositiva 34.
+  general:["Fórmula general","formula general|formula|segundo grado|ecuacion cuadratica|ecuaciones cuadraticas|discriminante|raices|cuadratica","Iguala a cero y escribe ax² + bx + c = 0, con a ≠ 0. Identifica a, b y c con sus signos. Sustituye en x = (−b ± √(b² − 4ac)) / (2a). Para obtener raíces reales, revisa que b² − 4ac sea mayor o igual que cero. Evalúa los signos + y − por separado.","¿Identificaste los coeficientes después de igualar a cero? ¿Cuál multiplica a x²?","Si una placa de lado x + 4 cm debe medir A cm² de área, plantea (x + 4)² = A. Desarrolla e iguala a cero para identificar a = 1, b = 8 y c = 16 − A. Al interpretar las raíces, comprueba que las longitudes del modelo sean positivas.",`${ecuaciones} 27, 32–35 y 39 · ${algebra}s 58–59`]
+};
+// [VERIFICAR] Ficha 01 no precisa el tamaño del grupo. La cobertura de conjuntos, gráficas y notación científica requiere material específico.
+const ideas=[
+  ["Término algebraico","En −3x², el coeficiente es −3, la variable es x y el exponente es 2.","M4 6h16M4 12h10M4 18h6"],
+  ["Expresión algebraica","Con $35 por pieza y $80 de envío, el costo es 35x + 80. Sustituye x por la cantidad de piezas para calcularlo.","M4 7h8m-4-4v8m6 3h6m-6 4h6"],
+  ["Potencias","Identifica la base y el exponente. Si x ≠ 0, el cociente (3x)² / (3x)² justifica que (3x)⁰ = 1.","M4 18l5-6m-5 0l5 6m5-11a3 3 0 0 1 6 0c0 2-6 4-6 6h6"],
+  ["Ley de los signos","Al multiplicar o dividir, signos iguales dan positivo y signos diferentes dan negativo. Por ejemplo, (−3)(−4) = 12 y (−3)(4) = −12.","M3 8h8M7 4v8m6 4h8"],
+  ["Productos notables","En (x + 4)² = x² + 8x + 16, el término medio 8x proviene de sumar 4x + 4x.","M3 3h18v18H3zM14 3v18M3 14h18"]
+];
+const contextos=[
+  ["Diseño y prototipado","producto",temas.producto[4]],
+  ["Trabajo y cotizaciones","expresion","Para una cotización con un cargo fijo de preparación de $80 y un costo de $35 por pieza, escribe 35x + 80. Funciona porque distingue lo que depende de x de lo que se cobra una vez."],
+  ["Vida académica","cero","Dibuja dos cuadrados de lado x > 0 y compara sus áreas. El cociente x² / x² vale 1 porque las áreas son iguales y vale x⁰ al restar exponentes. El dibujo hace visible por qué se comparan dos cantidades iguales y no nulas."],
+  ["Vida cotidiana","signos","Registra tres gastos de $40 como 3(−40) = −120. El signo negativo indica una disminución del saldo y el 3 cuenta cuántas veces ocurrió el gasto."]
+];
+// [VERIFICAR] Aplicaciones de las mismas situaciones al tema que se está estudiando.
+const aplicaciones={
+  termino:["En el área x² + 8x + 16 de la placa, 8x es un término con coeficiente 8 y exponente 1. Agrupa las dos franjas iguales.","En 35x + 80, 35x es el término que cambia con la producción. 35 indica cuánto aporta cada pieza.","En x² / x², cada área se representa con el monomio x². Su coeficiente es 1 y su exponente es 2.","En −40x, con x gastos iguales, −40 es el coeficiente. Expresa el cambio de saldo por cada gasto."],
+  expresion:["Usa (x + 4)² para representar el área de la placa en cm². Sustituir x por una longitud permite obtener el área correspondiente.","","Escribe x² / x² para comparar dos áreas iguales. La expresión representa una comparación para cualquier x > 0.","Escribe −40x para registrar gastos de $40. Sustituye x por 3 para representar los tres gastos."],
+  potencia:["En (x + 4)², la base es la longitud completa de la placa y el exponente 2 indica dos factores iguales.","Si dos lados de una pieza cotizada miden x, usa x² para calcular su área. El exponente 2 refleja el producto de esas dos longitudes.","En el ejercicio de los cuadrados iguales, cada área x² usa x dos veces como factor.","En el registro de gastos, 3(−40) cuenta tres sumandos de −40. Una potencia como (−40)³ representaría tres factores. Compararlos ayuda a distinguir las operaciones."],
+  signos:["Si 4x cm² es el área de una franja, −4x representa retirarla. Dos retiros se registran como 2(−4x) = −8x.","Si devuelves tres piezas de $35, 3(−35) = −105 representa el ajuste al costo. Un factor positivo y uno negativo dan negativo.","Al comparar dos áreas iguales positivas, x² / x² tiene signo positivo. El cociente ilustra la regla de signos iguales.",""],
+  cero:["Compara el área de dos placas del mismo lado x + 4. El cociente (x + 4)² / (x + 4)² vale 1 si la longitud es positiva, y al restar exponentes queda (x + 4)⁰.","Al comparar dos cotizaciones iguales de costo no nulo 35x + 80, su cociente es 1. Restar sus exponentes implícitos 1 − 1 deja (35x + 80)⁰.","","Dos gastos anotados con −40 dan el cociente (−40)/(−40) = 1. Restar 1 − 1 en los exponentes da (−40)⁰."],
+  producto:["","Para fabricar una placa de lado x + 4, la expresión x² + 8x + 16 ayuda a identificar el área original y la añadida antes de cotizar el material.","Dibuja la placa de lado x + 4 como ejercicio. Identifica ambos productos x · 4 y 4 · x en los dos rectángulos del dibujo.","Si haces una plantilla cuadrada de lado x + 4, las dos franjas de área 4x explican por qué aparece 8x al calcular el área nueva."],
+  lineal:["Si L es el lado final de la placa, plantea x + 4 = L. Restar 4 a ambos lados recupera la longitud original.","Si el presupuesto total para las piezas es C, plantea 35x + 80 = C. La igualdad permite aislar y encontrar el número de piezas.","Si la placa nueva en tu dibujo mide L por lado, escribe x + 4 = L. Restar 4 en ambos miembros conserva la igualdad.","Si los gastos de $40 suman 120, plantea 40x = 120. Divide ambos miembros por 40 para interpretar x como número de gastos."],
+  general:["Para alcanzar un área A con una placa de lado x + 4, iguala x² + 8x + 16 − A a cero. Así identificas los tres coeficientes antes de sustituirlos.","Antes de cotizar una placa de área A, usa x² + 8x + 16 − A = 0 para relacionar el área objetivo con el lado original. Revisa qué raíz produce una longitud positiva.","Con el modelo de la placa, explica por qué c = 16 − A en x² + 8x + 16 − A = 0. Es el término independiente, donde no aparece x.","Al trazar una plantilla cuadrada de área A y lado x + 4, escribe x² + 8x + 16 − A = 0. Comprueba que una raíz propuesta sea compatible con las longitudes del dibujo."]
+};
+// [VERIFICAR] Distractores y retroalimentación redactados a partir de las reglas de las diapositivas.
+const pruebas=[
+  ["cero","Si x ≠ 0, ¿cuánto vale (3x)⁰? Usa el cociente (3x)² / (3x)² para justificar.",1,[
+    ["0","Restar los exponentes produce un exponente cero. Piensa ahora en el valor del cociente de dos cantidades iguales y no nulas."],
+    ["1","El cociente vale 1 porque el numerador y el denominador son iguales y no nulos. Al restar 2 − 2 en el exponente obtienes (3x)⁰."],
+    ["3x","El cociente compara dos factores iguales y el exponente que resulta es 2 − 2. Revisa qué valor tiene ese cociente."]]],
+  ["producto","Desarrolla (x + 4)² y explica de dónde sale el término que contiene x a la primera potencia.",2,[
+    ["x² + 16","Incluiste ambos cuadrados. Vuelve a multiplicar (x + 4)(x + 4) y cuenta también los productos cruzados."],
+    ["x² + 4x + 16","Ya aparece un producto cruzado. Busca el otro producto que se obtiene al intercambiar los factores x y 4."],
+    ["x² + 8x + 16","Los productos cruzados x · 4 y 4 · x dan 4x cada uno. Al sumarlos obtienes 8x."]]]
+];
+
+const $=id=>document.getElementById(id);
+function el(tag,text="",className=""){
+  const node=document.createElement(tag); node.textContent=text; node.className=className; return node;
+}
+function icon(path){
+  const ns="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(ns,"svg");
+  for(const [key,value] of Object.entries({viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"1.7","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"})) svg.setAttribute(key,value);
+  const line=document.createElementNS(ns,"path"); line.setAttribute("d",path); svg.append(line); return svg;
+}
+function boton(label,action){const b=el("button",label);b.type="button";b.addEventListener("click",action);return b;}
+function par(host,text){host.append(el("p",text));}
+function fuente(host,id){host.append(el("small","Fuente · "+temas[id][5],"source"));}
+function personal(host,text){
+  const p=el("p");p.append(el("span",nombre+", ","screen-name"),document.createTextNode(text));host.append(p);
+}
+let nombre="",actual=null,cerrado=false,ocupado=false,reloj,indice=0;
+const revisados=new Set();
+function desplazar(){const log=$("log");log.scrollTop=log.scrollHeight;}
+function burbuja(estudiante=false){
+  const fila=el("div","",estudiante?"turn student":"turn");
+  if(!estudiante) fila.append(el("span","TM","avatar"));
+  const cuerpo=el("div","","bubble");fila.append(cuerpo);$("log").append(fila);return cuerpo;
+}
+function estudiante(texto){par(burbuja(true),texto);desplazar();}
+function responder(contenido,id=actual,seguimiento=true){
+  if(ocupado||cerrado)return;
+  ocupado=true;
+  const espera=burbuja();espera.parentElement.classList.add("typing");par(espera,"Escribiendo…");desplazar();
+  reloj=setTimeout(()=>{
+    espera.parentElement.remove();ocupado=false;
+    const cuerpo=burbuja();contenido(cuerpo);
+    if(seguimiento){
+      const opciones=el("div","","actions");
+      opciones.append(boton("Dame un ejemplo",()=>ejemplos(id)),boton("Compruébame",()=>comprobar(id)),boton("Resúmelo",()=>resumir(id)));
+      cuerpo.append(opciones);
+    }
+    desplazar();
+  },360);
+}
+function revisar(id){actual=id;revisados.add(id);}
+function explicar(id){
+  const [titulo,,contenido,reflexion,ejemplo]=temas[id];
+  responder(c=>{revisar(id);c.append(el("h2",titulo));personal(c,"antes de revisar el procedimiento, piensa esto. "+reflexion);par(c,contenido);par(c,ejemplo);fuente(c,id);},id);
+}
+function ejemplos(id){
+  responder(c=>{
+    personal(c,"¿en qué temática quieres ver un ejemplo?");
+    const g=el("div","","options");
+    contextos.forEach(([titulo,base,texto],i)=>g.append(boton(titulo,()=>{
+      if(ocupado||cerrado)return;
+      const tema=id??base;
+      estudiante(titulo);
+      responder(b=>{revisar(tema);b.append(el("h2",titulo+" · "+temas[tema][0]));personal(b,temas[tema][3]);par(b,id?aplicaciones[id][i]||texto:texto);fuente(b,tema);},tema);
+    })));
+    c.append(g);
+  },id);
+}
+function comprobar(id,misma){
+  if(ocupado||cerrado)return;
+  const prueba=misma??pruebas.find(p=>p[0]===id)??pruebas[indice++%pruebas.length];
+  const [tema,pregunta,correcta,opciones]=prueba;
+  responder(c=>{
+    c.append(el("h2","Comprueba tu razonamiento"));personal(c,"piensa primero en tu justificación y luego elige una opción.");par(c,pregunta);
+    const grupo=el("div","","options");
+    opciones.forEach(([opcion,razon],i)=>grupo.append(boton(opcion,()=>{
+      if(ocupado||cerrado)return;
+      for(const b of grupo.children)b.disabled=true;
+      estudiante(opcion);
+      responder(f=>{
+        revisar(tema);personal(f,i===correcta?"bien hecho. "+razon:"revisa este paso. "+razon);fuente(f,tema);
+        if(i!==correcta){const repetir=el("div","","options");repetir.append(boton("Reintentar",()=>comprobar(tema,prueba)));f.append(repetir);}
+      },tema);
+    })));
+    c.append(grupo);
+  },tema);
+}
+function resumir(id){
+  if(!id){tarjeta(false);return;}
+  responder(c=>{revisar(id);c.append(el("h2","En pocas palabras"));personal(c,temas[id][2]);fuente(c,id);},id);
+}
+function limpiarImpresion(){document.body.classList.remove("card-print");$("paper").replaceChildren();}
+window.addEventListener("afterprint",limpiarImpresion);
+function imprimir(tarjeta){
+  limpiarImpresion();
+  if(tarjeta){$("paper").append(tarjeta.cloneNode(true));document.body.classList.add("card-print");}
+  window.print();
+}
+function tarjeta(visual){
+  responder(c=>{
+    personal(c,visual?"recorre estas cinco ideas antes de resolver un ejercicio.":"repasa estas cinco ideas clave.");
+    const ficha=el("article","","study");ficha.append(el("h2",visual?"Ruta de repaso":"Resumen de álgebra"));
+    if(visual){
+      const lista=el("ol","","route");
+      for(const [titulo,texto,figura] of ideas){
+        const item=el("li"),bloque=el("div");bloque.append(el("strong",titulo),el("span",texto));item.append(icon(figura),bloque);lista.append(item);
+      }
+      ficha.append(lista);
+    }else for(const [titulo,texto] of ideas){ficha.append(el("h3",titulo));par(ficha,texto);}
+    ficha.append(el("small","Fuente · Ficha 02, sección B; ALGEBRA(2).pptx, diapositivas 8, 27–28, 37, 44–45 y 58–59.","source"));
+    const controles=el("div","","options");controles.append(boton("Imprimir tarjeta",()=>imprimir(ficha)));ficha.append(controles);c.append(ficha);
+    for(const id of ["termino","expresion","potencia","signos","cero","producto"])revisados.add(id);
+  });
+}
+function normalizar(texto){return texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+function buscar(texto){
+  const cadena=" "+normalizar(texto)+" ";let elegido=null,mayor=0;
+  for(const [id,[,claves]] of Object.entries(temas)){
+    for(const palabra of claves.split("|")){
+      const peso=palabra.split(" ").length*10+palabra.length/100;
+      if(peso>mayor&&cadena.includes(" "+palabra+" ")){mayor=peso;elegido=id;}
+    }
+  }
+  return elegido;
+}
+function enviar(texto,id){
+  if(ocupado||cerrado||!texto.trim())return;
+  const consulta=normalizar(texto), tema=id??buscar(texto);
+  if(id)estudiante(texto);
+  else{
+    const cuerpo=burbuja(true);
+    cuerpo.append(el("p",texto,"screen-name"),el("p",tema?`Consulta sobre ${temas[tema][0].toLowerCase()}`:"Consulta escrita","print-only"));
+    desplazar();
+  }
+  const pideResolver=/\b(evaluad[ao]s?|tarea|examen|parcial|ordinario|calificacion|resuelve|resuelv[ae]|soluciona|calcula|desarrolla|simplifica|halla|factoriza|haz|cuanto vale|resultado|dame la respuesta)\b/.test(consulta);
+  const traeEjercicio=/[=²³⁰^]|\d\s*[-+*/×÷]\s*\d/.test(texto);
+  if(!id&&(pideResolver||traeEjercicio)&&(tema||traeEjercicio||/\b(tarea|examen|parcial|evaluad[ao]s?)\b/.test(consulta))){
+    responder(c=>{personal(c,"puedo ayudarte a elegir el primer paso. ¿Qué datos tienes y qué debes encontrar?");par(c,tema?temas[tema][3]:"Define qué representa la incógnita. Después escribe la relación entre los datos y elige el procedimiento.");if(tema)fuente(c,tema);else c.append(el("small",`Fuente · ${ecuaciones} 14–15.`,"source"));},null);return;
+  }
+  if(tema){explicar(tema);return;}
+  responder(c=>personal(c,"no encontré ese tema en mis consultas de repaso. Elige uno de los chips de abajo o consulta directamente con tu profesor."),null);
+}
+function menu(abierto){$("sidebar").classList.toggle("open",abierto);$("menu").setAttribute("aria-expanded",String(abierto));}
+function iniciar(){
+  clearTimeout(reloj);ocupado=false;cerrado=false;actual=null;indice=0;revisados.clear();menu(false);
+  $("log").replaceChildren();$("question").value="";
+  for(const b of document.querySelectorAll("#topics button,#chips button,#summary,#graphic,#finish,#send,#question"))b.disabled=false;
+  $("greeting").focus();
+  responder(c=>{c.append(el("h2","Bienvenida al repaso"));personal(c,"te doy la bienvenida al Tutor Matemático.");par(c,aviso);par(c,limites);par(c,"¿Por dónde quieres empezar? Elige un tema o escribe una consulta.");});
+}
+$("notice").textContent=aviso+" "+limites;
+$("menu").append(icon("M3 6h18M3 12h18M3 18h18"));
+for(const [id,[titulo]] of Object.entries(temas)){
+  for(const destino of ["chips","topics"])$(destino).append(boton(titulo,()=>{menu(false);enviar(titulo,id);}));
+}
+$("nickname").addEventListener("input",()=>{$("enter").disabled=!/\p{L}/u.test($("nickname").value.trim());});
+$("login").addEventListener("submit",e=>{
+  e.preventDefault();const alias=$("nickname").value.trim();if(!/\p{L}/u.test(alias))return;
+  nombre=alias;$("nickname").value="";$("enter").disabled=true;$("entry").hidden=true;$("app").hidden=false;
+  $("greeting").textContent="Hola, "+nombre;iniciar();
+});
+$("compose").addEventListener("submit",e=>{
+  e.preventDefault();if(ocupado||cerrado)return;
+  enviar($("question").value);$("question").value="";
+});
+$("menu").addEventListener("click",()=>menu(!$("sidebar").classList.contains("open")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sidebar").classList.contains("open")){menu(false);$("menu").focus();}});
+$("restart").addEventListener("click",iniciar);
+$("summary").addEventListener("click",()=>tarjeta(false));
+$("graphic").addEventListener("click",()=>tarjeta(true));
+$("pdf").addEventListener("click",()=>imprimir());
+$("finish").addEventListener("click",()=>{
+  if(ocupado||cerrado)return;
+  menu(false);
+  responder(c=>{
+    cerrado=true;c.append(el("h2","Cierre de la conversación"));personal(c,"gracias por practicar. En tu próximo ejercicio, anota qué regla aplicas en cada paso y comprueba que el resultado tenga sentido en el contexto de diseño.");
+    if(revisados.size){const lista=el("ul");for(const id of revisados)lista.append(el("li",temas[id][0]));c.append(el("h3","Temas revisados"),lista);}
+    else par(c,"Puedes iniciar otra conversación para revisar un tema.");
+    for(const b of document.querySelectorAll("#topics button,#chips button,.actions button,#log .options button:not(.study button),#summary,#graphic,#finish,#send,#question"))b.disabled=true;
+  },null,false);
+});
+</script>
+</body>
+</html>
